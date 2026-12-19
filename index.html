@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ROYAL Perfumes: fragancias exclusivas con envíos a toda la Argentina. Hacé tu pedido por WhatsApp.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>ROYAL Perfumes | Fragancias exclusivas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="/img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f5f6;--ink:#000;--card:#fff;--mut:#8b8b92;--chip:#ededef;--gold:#c9a45c;--sans:'Inter',system-ui,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+/* anuncio */
+.ann{background:#000;color:#fff;font-size:11px;letter-spacing:.08em;overflow:hidden;white-space:nowrap;padding:9px 0}
+.ann div{display:inline-block;padding-left:100%;animation:mq 26s linear infinite}
+.ann span{margin:0 28px}
+@keyframes mq{to{transform:translateX(-100%)}}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);color:#fff}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(0,0,0,.88);z-index:31}
+.hd{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:9px}
+.logo img{width:46px;height:46px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.35)}
+.logo b{display:block;font-family:var(--serif);font-size:25px;letter-spacing:.22em;font-weight:600;line-height:1}
+.logo small{display:block;font-size:8px;letter-spacing:.42em;color:#bbb;margin-top:3px;text-align:center}
+nav.d{display:none;gap:28px;font-size:13px;color:#ddd}
+nav.d a:hover{color:var(--gold)}
+.ic{display:flex;gap:6px}
+.ic button{width:40px;height:40px;display:grid;place-items:center;position:relative;border-radius:50%}
+.ic button:hover{background:rgba(255,255,255,.12)}
+.ic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round}
+.cnt{position:absolute;top:2px;right:0;background:var(--gold);color:#000;font-size:10px;font-weight:700;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center}
+/* hero */
+.slider{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}
+.track::-webkit-scrollbar{display:none}
+.hero .slide{flex:0 0 100%;scroll-snap-align:center;min-height:min(78vh,620px);position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;color:#fff;padding:40px 20px 64px;overflow:hidden}
+.slide .bt{position:absolute;top:8%;left:50%;transform:translateX(-50%);width:min(46vw,230px);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.slide em{font-family:var(--serif);font-size:20px;color:#e8d6a8;position:relative}
+.slide h1,.slide h2{font-family:var(--serif);font-weight:500;font-size:clamp(54px,14vw,120px);letter-spacing:.14em;margin:4px 0 6px;line-height:1;position:relative}
+.slide p{margin:0 0 20px;font-size:13px;color:#ddd;position:relative;max-width:34ch}
+.btn-o{border:1px solid rgba(255,255,255,.55);color:#fff;padding:12px 30px;border-radius:8px;font-size:12px;letter-spacing:.14em;background:rgba(0,0,0,.35);position:relative}
+.btn-o:hover{background:#fff;color:#000}
+.dots{display:flex;gap:6px;justify-content:center;padding:14px 0}
+.dots i{width:6px;height:6px;border-radius:3px;background:#c4c4c9;transition:.3s;cursor:pointer}
+.dots i.on{width:22px;background:#000}
+.hero .dots{position:absolute;bottom:12px;left:0;right:0;padding:0}
+.hero .dots i{background:rgba(255,255,255,.4)}
+.hero .dots i.on{background:#fff}
+/* categorías */
+.cats .c{flex:0 0 86%;scroll-snap-align:center;height:190px;border-radius:20px;margin-right:12px;position:relative;display:grid;place-items:center;overflow:hidden;color:#fff;font-family:var(--serif);font-size:44px;letter-spacing:.12em}
+.cats .c:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.45))}
+.cats .c span{position:relative;z-index:1}
+.cats{padding-top:14px}
+/* secciones */
+.sec{padding-top:26px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.pill{background:#000;color:#fff;padding:13px 22px 13px 18px;border-radius:0 16px 16px 0;font-weight:600;font-size:14px;margin-left:-16px;padding-left:32px}
+.all{border:1px solid #d5d5da;background:#fff;border-radius:20px;padding:8px 14px;font-size:12px;font-weight:500}
+.all:hover{background:#000;color:#fff}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px}
+.row::-webkit-scrollbar{display:none}
+.card{flex:0 0 62%;max-width:250px;scroll-snap-align:start;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.07);display:flex;flex-direction:column;position:relative}
+.img{aspect-ratio:1/1.05;display:grid;place-items:center;position:relative}
+.img svg{width:46%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.25))}
+.tag{position:absolute;top:10px;right:10px;background:#000;color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:12px;z-index:2}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.br{font-size:10px;letter-spacing:.14em;color:var(--mut);font-weight:500;text-transform:uppercase}
+.nm{font-size:14.5px;font-weight:500;line-height:1.25;min-height:36px}
+.pr{font-size:19px;font-weight:700;margin:4px 0}
+.sz{align-self:flex-start;background:var(--chip);font-size:12px;border-radius:14px;padding:4px 14px;color:#444}
+.act{display:flex;gap:8px;margin-top:10px}
+.act button{flex:1;border-radius:9px;padding:10px 0;font-size:12.5px;font-weight:600}
+.add{background:#000;color:#fff}.add:hover{background:#2a2a2a}
+.add:disabled{background:#ccc;cursor:not-allowed}
+.det{background:var(--chip)}.det:hover{background:#dcdce0}
+/* banners */
+.ban{margin-top:28px;border-radius:20px;overflow:hidden;position:relative;color:#fff;min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 20px}
+.ban.a{background:radial-gradient(circle at 80% 30%,#7a3a14 0,#2a0f06 45%,#050202 100%)}
+.ban.b{background:radial-gradient(circle at 20% 20%,#33302a 0,#0a0a0a 70%)}
+.ban .big{font-family:var(--serif);font-size:clamp(46px,11vw,88px);letter-spacing:.16em;line-height:1}
+.ban .big i{color:var(--gold)}
+.ban small{font-family:var(--serif);font-style:italic;font-size:18px;color:#e3cf9d;margin-top:4px}
+.ban .btn-o{margin-top:16px}
+/* marcas */
+.brands{background:#fff;border-radius:20px;margin-top:28px;padding:22px 0;overflow:hidden}
+.brands h3{margin:0 0 14px;text-align:center;font-family:var(--serif);font-size:22px;letter-spacing:.2em;font-weight:500}
+.bl{display:flex;gap:44px;width:max-content;animation:mq2 28s linear infinite;padding-left:44px}
+.bl span{font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:.16em;color:#111;white-space:nowrap}
+.bl span:nth-child(3n){font-family:var(--sans);font-size:20px;font-weight:700;letter-spacing:.3em}
+@keyframes mq2{to{transform:translateX(-50%)}}
+/* ventajas */
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.perk{background:#fff;border-radius:16px;padding:18px 16px;font-size:13px;line-height:1.4}
+.perk b{display:block;font-size:14px;margin-bottom:4px}
+/* footer */
+footer{background:#000;color:#fff;margin-top:40px;padding:36px 0 28px}
+footer .cols{display:grid;gap:26px}
+footer p{color:#bbb;font-size:14px;line-height:1.5;max-width:42ch}
+footer h4{margin:0 0 12px;font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:.1em}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px;color:#ccc}
+footer ul a:hover{color:var(--gold)}
+.soc{display:flex;gap:10px;margin:22px 0;padding-top:22px;border-top:1px solid #222}
+.soc a{width:40px;height:40px;border-radius:50%;background:#1a1a1a;display:grid;place-items:center}
+.soc a:hover{background:var(--gold)}
+.soc svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.7}
+.copy{color:#777;font-size:12.5px}
+/* paneles */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;opacity:0;pointer-events:none;transition:.25s}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;height:100%;width:min(400px,92vw);background:#fff;z-index:41;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.dr.on{transform:none}
+.dr.l{right:auto;left:0;transform:translateX(-100%)}
+.dr.l.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #eee;font-weight:700;font-size:16px}
+.dh button{font-size:26px;line-height:1;width:36px;height:36px}
+.db{flex:1;overflow:auto;padding:12px 20px}
+.it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.it .th{width:56px;height:64px;border-radius:10px;display:grid;place-items:center;flex:none}
+.it .th svg{width:24px}
+.it .t{flex:1;font-size:13.5px}.it .t b{display:block;font-weight:600}
+.q{display:flex;align-items:center;gap:8px;margin-top:6px}
+.q button{width:26px;height:26px;border-radius:50%;background:var(--chip);font-weight:700}
+.df{padding:18px 20px;border-top:1px solid #eee;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:14px}
+.go{display:block;width:100%;background:#000;color:#fff;border-radius:12px;padding:15px;text-align:center;font-weight:600;font-size:14px}
+.empty{text-align:center;color:var(--mut);padding:50px 0;font-size:14px}
+.mn a{display:block;padding:16px 0;border-bottom:1px solid #eee;font-family:var(--serif);font-size:26px;letter-spacing:.08em}
+.sr{position:fixed;left:0;right:0;top:0;background:#fff;z-index:41;transform:translateY(-100%);transition:.3s;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 18px;max-height:80vh;overflow:auto}
+.sr.on{transform:none}
+.sr input{width:100%;padding:14px 16px;font:inherit;font-size:16px;border:1px solid #d5d5da;border-radius:12px}
+.sr a{display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #f0f0f0;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:#000;color:#fff;padding:12px 20px;border-radius:24px;font-size:13px;z-index:60;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:760px){
+ nav.d{display:flex}.mbtn{display:none!important}
+ .card{flex:0 0 calc(25% - 9px);max-width:none}
+ .cats .c{flex:0 0 calc(33.33% - 8px);height:260px}
+ .perks{grid-template-columns:repeat(4,1fr)}
+ footer .cols{grid-template-columns:1.5fr 1fr 1fr}
+ .hero .slide{min-height:640px}.slide .bt{width:240px;top:10%}
+}
+/* animaciones */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+body{animation:pg .9s var(--ease) both}
+@keyframes pg{from{opacity:0}}
+header{transition:box-shadow .5s var(--ease)}
+.hd{transition:height .45s var(--ease)}
+header.sc .hd{height:54px}
+header.sc{box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.hero .slide>:not(.bt){opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.hero .slide.on>:not(.bt){opacity:1;transform:none}
+.hero .slide.on>em{transition-delay:.15s}.hero .slide.on>h1,.hero .slide.on>h2{transition-delay:.3s}.hero .slide.on>p{transition-delay:.45s}.hero .slide.on>.btn-o{transition-delay:.6s}
+.slide .bt{opacity:0;transition:opacity 1.3s var(--ease)}
+.slide.on .bt{opacity:1}
+.slide .bt svg{animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px) rotate(-1.5deg)}}
+.hero .slide:before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 50% 35%,rgba(201,164,92,.22),transparent 55%);animation:gl 9s ease-in-out infinite alternate}
+@keyframes gl{to{transform:scale(1.15) translateY(-3%)}}
+.card{transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(0,0,0,.14)}
+.img svg{transition:transform .8s var(--ease)}
+.card:hover .img svg{transform:scale(1.08) rotate(-3deg)}
+.act button{transition:transform .25s var(--ease),background .35s,color .35s}
+.act button:active,.btn-o:active,.go:active,.all:active,.ic button:active{transform:scale(.94)}
+.btn-o{transition:background .4s var(--ease),color .4s var(--ease),transform .25s var(--ease)}
+.all{transition:background .35s,color .35s,transform .25s var(--ease)}
+.ic button{transition:background .35s,transform .25s var(--ease)}
+.add.ok{background:var(--gold);color:#000}
+.cnt.bp{animation:bp .55s var(--ease)}
+@keyframes bp{40%{transform:scale(1.55)}}
+.cats .c span{transition:transform .9s var(--ease),letter-spacing .9s var(--ease)}
+.cats .c:hover span{transform:scale(1.06);letter-spacing:.18em}
+.ban:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-20deg);animation:sh 7s var(--ease) infinite 1.5s;pointer-events:none}
+@keyframes sh{to{left:140%}}
+.ann div:hover,.bl:hover{animation-play-state:paused}
+.perk{transition:transform .5s var(--ease)}.perk:hover{transform:translateY(-4px)}
+.dots i{transition:width .55s var(--ease),background .4s}
+.ov{transition:opacity .5s var(--ease)}
+.dr,.sr{transition:transform .6s var(--ease)}
+.toast{transition:opacity .4s var(--ease),transform .55s var(--ease)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv,.hero .slide>*{opacity:1!important;transform:none!important}.slide .bt{transform:translateX(-50%)!important}}
+.img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}.card:hover .img img{transform:scale(1.06)}.img{overflow:hidden}.it .th{overflow:hidden}.it .th img{width:100%;height:100%;object-fit:cover}
+[hidden]{display:none!important}
+.vh1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero .pop .bt{width:min(52vw,250px,32vh);top:6%}
+.bt img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;background:#fff;display:block}
+.slide h2.pn{font-size:clamp(30px,8vw,60px);letter-spacing:.08em;line-height:1.1}
+.hero .pic>.bg{position:absolute;inset:-10%;background-size:cover;background-position:center;filter:blur(28px) brightness(.55);opacity:1;transform:none}
+.hero .pic>.fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1;transform:none}
+.hero .pic:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.hero .pic>em,.hero .pic>p,.hero .pic>.btn-o{z-index:2}
+.btn-o.ok{background:var(--gold);color:#000;border-color:var(--gold)}
+a.btn-o,a.all{display:inline-block}
+.bl span{cursor:pointer}
+.ban.hw{padding:0;min-height:0;display:block;text-align:left;background:#07101f}
+.hw img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;display:block}
+.hw .hwt{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 22px;background:linear-gradient(transparent,rgba(5,10,20,.93));display:flex;flex-direction:column;align-items:flex-start;z-index:2}
+.hwb{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hw small{font-size:18px}
+.back{display:inline-block;margin:18px 0 14px;font-size:13px;font-weight:500;color:#444}
+.vh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.vc{font-size:13px;color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 16px}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid #d5d5da;background:#fff;border-radius:20px;padding:8px 14px;font-size:12px;font-weight:500;transition:background .35s,color .35s}
+.chip span{color:var(--mut);margin-left:4px}.chip.on{background:#000;color:#fff;border-color:#000}.chip.on span{color:#bbb}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.grid .card{max-width:none}
+.fi{animation:fi .6s var(--ease) both}
+@keyframes fi{from{opacity:0;transform:translateY(18px)}}
+@media(min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.ban.hw{display:grid;grid-template-columns:1fr 1fr}.hw img{order:2;aspect-ratio:auto;height:100%;min-height:560px;max-height:680px}.hw .hwt{position:static;order:1;justify-content:center;padding:48px;background:radial-gradient(circle at 20% 30%,#16345f,#07101f 70%)}.hero .pop .bt{width:300px}}
+[data-det]{cursor:pointer}
+.cpn{margin-bottom:12px}.cpr{display:flex;gap:8px}
+.cpr input{flex:1;min-width:0;padding:11px 14px;font:inherit;font-size:14px;border:1px solid #d5d5da;border-radius:12px;text-transform:uppercase;background:#fff}
+.cpr input:disabled{background:#f3f3f4;color:#555}
+.cpr button{background:#000;color:#fff;border-radius:12px;padding:0 18px;font-size:13px;font-weight:600;transition:transform .25s var(--ease),background .3s}.cpr button:active{transform:scale(.95)}
+.cpm{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.35}.cpm.ok{color:#1a7f4b}.cpm.er{color:#b3202a}
+.sub{display:grid;gap:4px;font-size:13px;color:#444;margin-bottom:10px}.sub>div{display:flex;justify-content:space-between}.sub #dsr{color:#1a7f4b;font-weight:600}
+.ban.a .bpi{width:150px;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.5);margin-bottom:16px}
+.bpi img{width:100%;height:100%;object-fit:cover;display:block}
+.ban .big.m{font-size:clamp(30px,8vw,64px);letter-spacing:.1em}
+.ban.a .hwb{justify-content:center}
+.pd{display:grid;gap:20px;padding-bottom:10px}
+.pdi{position:relative;background:#fff;border-radius:22px;overflow:hidden;aspect-ratio:1;box-shadow:0 2px 14px rgba(0,0,0,.07)}
+.pdi img{width:100%;height:100%;object-fit:contain;display:block}
+.pdi svg{width:40%;display:block;margin:20% auto 0}
+.pdn{font-family:var(--serif);font-weight:600;font-size:clamp(30px,7vw,46px);letter-spacing:.04em;margin:4px 0 6px;line-height:1.1}
+.pdp{font-size:26px;margin:8px 0}.pdm{display:flex;gap:8px;flex-wrap:wrap}.pda{max-width:420px}
+.pdt h3{margin:24px 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.pdt p{margin:0;font-size:15px;line-height:1.5}
+.nts{display:grid;gap:10px}.nts>div{background:#fff;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4}.nts b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.pdc{display:flex;gap:8px;flex-wrap:wrap}.pdc span{padding:8px 16px;border-radius:20px;background:var(--chip);color:#999;font-size:13px;font-weight:500}.pdc span.on{background:#000;color:#fff}
+.pdt .nota{margin-top:18px;font-size:12px;color:var(--mut)}.pdt .soon{background:#fff;border-radius:14px;padding:14px;color:#444}
+@media(min-width:760px){.pd{grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}.nts{grid-template-columns:repeat(3,1fr)}.ban.a{flex-direction:row;justify-content:center;gap:48px;text-align:left}.ban.a .bpi{width:220px;margin:0}.ban.a .bpt{display:flex;flex-direction:column;align-items:flex-start}.ban.a .hwb{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="ann"><div><span>ENVÍOS A TODA LA ARGENTINA</span><span>ENVÍO GRATIS SUPERANDO $150.000</span><span>ROYAL PERFUMES · FRAGANCIAS ÁRABES Y DE DISEÑADOR</span><span>ENVÍOS A TODA LA ARGENTINA</span><span>ENVÍO GRATIS SUPERANDO $150.000</span></div></div>
+
+<header>
+ <div class="wrap hd">
+  <a class="logo" href="#top" aria-label="ROYAL Perfumes">
+   <img src="/img/logo.png" alt="Logo ROYAL Perfumes">
+   <span><b>ROYAL</b><small>PERFUMES</small></span>
+  </a>
+  <nav class="d"><a href="#ver-mujer">Mujer</a><a href="#ver-hombre">Hombre</a><a href="#ver-lattafa">Lattafa</a><a href="#ver-armaf">Armaf</a><a href="#ver-todos">Todos</a><a href="#marcas">Marcas</a></nav>
+  <div class="ic">
+   <button id="bs" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+   <button id="bc" aria-label="Carrito"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cn">0</span></button>
+   <button id="bm" class="mbtn" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+ <section class="slider hero" aria-label="Los más populares">
+  <h1 class="vh1">ROYAL Perfumes · Los más populares</h1>
+  <div class="track" id="ht"></div>
+  <div class="dots" id="hd"></div>
+ </section>
+
+ <div class="wrap">
+  <section class="slider cats" id="cat">
+   <div class="track" id="ct"></div>
+   <div class="dots" id="cd"></div>
+  </section>
+
+  <div id="g1"></div>
+
+  <div class="ban a" id="bpop"></div>
+
+  <div id="g2"></div>
+  <div class="ban hw" id="hawas"><img id="hwi" data-det="141" alt="Hawas Ice de Rasasi"><div class="hwt"><small>más popular · Rasasi</small><div class="big">HAWAS ICE</div><p style="font-size:13px;color:#cfd8e6;margin:8px 0 0;max-width:34ch">Fragancia fresca de Rasasi, disponible en ROYAL.</p><div class="hwb"><button class="btn-o" data-add="141">AGREGAR AL CARRITO</button><a class="btn-o" href="#ver-rasasi">VER RASASI</a></div></div></div>
+
+  
+
+  
+
+  <div id="g3"></div>
+  <div class="ban b">
+   <small>Club ROYAL</small><div class="big">10% OFF</div>
+   <p style="font-size:13px;color:#ccc;margin:8px 0 0">En tu primera compra con transferencia. Código: <b style="color:#c9a45c">ROYAL10</b></p>
+  </div>
+
+  <section class="brands" id="marcas">
+   <h3>MARCAS EN ROYAL</h3>
+   <div style="overflow:hidden"><div class="bl" id="bl"></div></div>
+  </section>
+
+  <div class="perks">
+   <div class="perk"><b>Envíos a todo el país</b>Despachamos en 24 a 48 hs hábiles.</div>
+   <div class="perk"><b>Originales garantizados</b>Cada perfume ROYAL llega sellado.</div>
+   <div class="perk"><b>Pagá como quieras</b>Transferencia, tarjetas y efectivo.</div>
+   <div class="perk"><b>Asesoramiento personal</b>Te ayudamos a elegir tu fragancia.</div>
+  </div>
+ </div>
+</main>
+
+<main id="view" hidden><div class="wrap"><a class="back" href="#top">‹ Volver al inicio</a><div class="vh"><div class="pill" id="vt"></div><span class="vc" id="vc"></span></div><div class="chips" id="vch"></div><div class="grid" id="vg"></div></div></main>
+
+<main id="pview" hidden><div class="wrap" id="pvw"></div></main>
+
+<footer id="contacto">
+ <div class="wrap">
+  <div class="cols">
+   <div>
+    <a class="logo" href="#top" style="margin-bottom:14px"><img src="/img/logo.png" alt="Logo ROYAL Perfumes"><span><b>ROYAL</b><small>PERFUMES</small></span></a>
+    <p>Fragancias exclusivas para personas únicas. Descubrí tu esencia perfecta con ROYAL.</p>
+   </div>
+   <div><h4>Tienda</h4><ul><li><a href="#ver-mujer">Mujer</a></li><li><a href="#ver-hombre">Hombre</a></li><li><a href="#ver-lattafa">Lattafa</a></li><li><a href="#ver-armaf">Armaf</a></li><li><a href="#ver-todos">Todos los perfumes</a></li></ul></div>
+   <div><h4>Ayuda</h4><ul><li><a href="#contacto">Envíos</a></li><li><a href="#contacto">Medios de pago</a></li><li><a id="wa2" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp</a></li></ul></div>
+  </div>
+  <div class="soc">
+   <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+   <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2 4.2 5 4.4"/></svg></a>
+  </div>
+  <div class="copy">© 2026 ROYAL Perfumes. Todos los derechos reservados.</div>
+ </div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="cart" aria-label="Carrito"><div class="dh">Tu carrito<button data-close aria-label="Cerrar">×</button></div><div class="db" id="ci"></div><div class="df"><div class="cpn"><div class="cpr"><input id="cpi" placeholder="Código de descuento" autocomplete="off" aria-label="Código de descuento"><button id="cpb" type="button">Aplicar</button></div><div class="cpm" id="cpm">ROYAL10: 10% OFF en tu primera compra con transferencia.</div></div><div class="sub" id="sb" hidden><div><span>Subtotal</span><span id="sbv"></span></div><div id="dsr"><span id="dsl"></span><span id="dsv"></span></div></div><div class="tot"><span>Total</span><span id="ct2">$0</span></div><a class="go" id="wa" href="#" target="_blank" rel="noopener">Finalizar por WhatsApp</a></div></aside>
+<aside class="dr l" id="menu" aria-label="Menú"><div class="dh">ROYAL<button data-close aria-label="Cerrar">×</button></div><div class="db mn"><a href="#ver-mujer" data-close>Mujer</a><a href="#ver-hombre" data-close>Hombre</a><a href="#ver-lattafa" data-close>Lattafa</a><a href="#ver-armaf" data-close>Armaf</a><a href="#ver-todos" data-close>Todos los perfumes</a><a href="#marcas" data-close>Marcas</a><a href="#contacto" data-close>Contacto</a></div></aside>
+<div class="sr" id="sr"><input id="si" type="search" placeholder="Buscar perfumes…" aria-label="Buscar perfumes"><div id="sl"></div></div>
+<div class="toast" id="ts"></div>
+
+<script>
+/* ===== EDITÁ ACÁ ===== */
+var WA="5492645781111"; /* WhatsApp: +54 9 2645 78-1111 */
+var D=[ /* id, marca, nombre, precio, ml, género (F/M/U), disponibilidad (0 en stock, 1 por pedido, 2 consultar), inspirado en (solo búsqueda) */
+[1,"Lattafa","Sehr",69000,"100ml","U",1,"tom for vanilla sex"],
+[2,"Lattafa","Vintage Radio",65000,"100ml","U",0,"initio paragon"],
+[3,"Lattafa","Angham Second Song",59900,"100ml","F",0,""],
+[4,"Lattafa","Angham",59900,"100ml","F",0,"godess burberry"],
+[5,"Lattafa","Asad EDP",69000,"100ml","M",0,"dior sauvage elixir"],
+[6,"Lattafa","Asad Elixir",79900,"100ml","M",0,""],
+[7,"Lattafa","Asad Zanzibar",69000,"100ml","M",0,""],
+[8,"Lattafa","Asad Bourbon",85000,"100ml","M",0,"azzaro the most wante"],
+[9,"Lattafa","Yara Moi",49000,"100ml","F",0,"marc jacobs perfect"],
+[10,"Lattafa","Yara EDP",61000,"100ml","F",0,""],
+[11,"Lattafa","Yara Candy",55000,"100ml","F",0,""],
+[12,"Lattafa","Yara Elixir",72000,"100ml","F",0,""],
+[13,"Lattafa","Kit Yara",69900,"25ml c/u","",2,""],
+[14,"Lattafa","Badee Al Oud Sublime",55000,"100ml","U",0,"kayali eden juicy apple"],
+[15,"Lattafa","Badee Al Oud Honor Y Glory",59000,"100ml","U",0,""],
+[16,"Lattafa","Badee Al Oud For Glory",55800,"100ml","U",0,"intio oud for greatnes"],
+[17,"Lattafa","Badee Al Oud Noble Blush",55800,"100ml","F",0,"good girl blush"],
+[18,"Lattafa","Badee Al Oud Amethyst",55800,"100ml","U",0,"intio atomic rose"],
+[19,"Lattafa","The Kingdom",65000,"100ml","M",0,"jpg le male elixir"],
+[20,"Lattafa","The Kingdom Fem",68000,"100ml","F",0,"the wedding silk santal i 36 kayali"],
+[21,"Lattafa","Fakhar Black",66500,"100ml","M",0,"yves y"],
+[22,"Lattafa","Fakhar White",79000,"100ml","F",0,"givenchy l´interdit"],
+[23,"Lattafa","Fakhar Gold",55000,"100ml","U",0,"rabanne one millon"],
+[24,"Lattafa","Fakhar Platin",65900,"100ml","M",0,"ysl elixir"],
+[25,"Lattafa","Emaan",52900,"100ml","F",0,"armani my way"],
+[26,"Lattafa","Haya Pink",73000,"100ml","F",0,""],
+[27,"Lattafa","24 Carat Gold",43000,"100ml","M",0,"paco rabanne one million"],
+[28,"Lattafa","Confidential Gold",43900,"100ml","",0,""],
+[29,"Lattafa","Confidential Platinium",43900,"100ml","U",0,"allure home sport"],
+[30,"Lattafa","Qaed Al Fursan",48900,"90ml","M",0,"rabanne xs black"],
+[31,"Lattafa","Qaed Al Fursan Unlimited",42000,"90ml","M",0,"mnacera coco vainille"],
+[32,"Lattafa","Mayar Cherry Intense EDP",55000,"100ml","F",2,""],
+[33,"Lattafa","Mayar",58000,"100ml","F",0,"angel nova mungler"],
+[34,"Lattafa","Mayar Natural",49900,"100ml","",0,""],
+[35,"Lattafa","Mohra",46500,"100ml","",0,""],
+[36,"Lattafa","Ana Abiyedh",45900,"60ml","",0,""],
+[37,"Lattafa","Khamrah Dukhan",54000,"100ml","M",1,""],
+[38,"Lattafa","Khamrah",59900,"100ml","U",0,"kilian angels share"],
+[39,"Lattafa","Khamrah Qahwa",59900,"100ml","U",0,""],
+[40,"Lattafa","Khamrah Waha",105000,"100ml","U",0,""],
+[41,"Lattafa","Shaheen Gold",73000,"100ml","U",0,"rabanne phantom"],
+[42,"Lattafa","His Confession",79900,"100ml","M",0,"dior homme intense"],
+[43,"Lattafa","Her Confession",70000,"100ml","F",1,"blanche bete les liquides ima"],
+[44,"Lattafa","Eclaire",89000,"100ml","F",0,"giardini di toscana"],
+[45,"Lattafa","Eclaire Pistache",79000,"100ml","F",2,""],
+[46,"Lattafa","Art Of Universe",82000,"100ml","M",1,"blue talisman ex nihilo"],
+[47,"Lattafa","Pride Nebras",85000,"100ml","F",0,"billie eilish eilish"],
+[48,"Lattafa","Pride Pisa",94000,"100ml","M",0,"lv afternoon swim"],
+[49,"Lattafa","Pride Winner Trophy Gold",68000,"100ml","U",1,""],
+[50,"Lattafa","Pride Winner Trophy Silver",65000,"100ml","U",1,"valentino born in roma"],
+[51,"Lattafa","Teriaq Intense",68000,"100ml","U",0,"angels by kilian"],
+[52,"Lattafa","Teriaq",63000,"100ml","F",0,"jpg la belle"],
+[53,"Lattafa","Petra",69000,"100ml","F",0,""],
+[54,"Lattafa","Musaman Black",95000,"100ml","M",0,""],
+[55,"Lattafa","Musamam White",99900,"100ml","F",0,"stellar times louis vutton"],
+[56,"Lattafa","Jasoor",59900,"100ml","M",0,"rabanne phantom"],
+[57,"Lattafa","Rave Now White",49000,"100ml","U",0,""],
+[58,"Lattafa","Rave Now Black",59000,"100ml","M",0,"pr black xs"],
+[59,"Lattafa","Rave Now Woman",65000,"100ml","F",0,""],
+[60,"Lattafa","Rave Now Rouge",62000,"100ml","U",0,""],
+[61,"Lattafa","Velvet Oud EDP",55000,"100ml","U",0,""],
+[62,"Lattafa","Hayaati Al Maleky",45000,"100ml","M",0,""],
+[63,"Lattafa","Hayaati Black",45000,"100ml","M",0,""],
+[64,"Lattafa","Hayaati Gold",39900,"100ml","U",0,""],
+[65,"Lattafa","Victoria",66900,"100ml","F",0,""],
+[66,"Lattafa","Safeer",59900,"100ml","",0,""],
+[67,"Lattafa","Opulent Dubai",49900,"100ml","F",0,""],
+[68,"Asdaaf","Ameerat Al Arab Negro",52000,"100ml","M",2,""],
+[69,"Asdaaf","Ameerat Al Arab EDP",50000,"100ml","F",0,""],
+[70,"Asdaaf","Ameerat Al Arab Prive Rose",50000,"100ml","F",0,"parfums de marly"],
+[71,"Rayhaan","Rayhaan Pacific Aura",86000,"100ml","",0,""],
+[72,"Rayhaan","Rayhaan Aquatica",86000,"100ml","",0,""],
+[73,"Rayhaan","Rayhaan Terra",89000,"100ml","",2,""],
+[74,"Rayhaan","Rayhaan Elixir",69900,"100ml","",0,"jean paul g le male elixir"],
+[75,"Rayhaan","Tropical Vibes",79900,"100ml","",0,""],
+[76,"Armaf","Odyssey Homme White",67900,"100ml","U",0,"stronger whit you armani"],
+[77,"Armaf","Odyssey Spectra",59900,"100ml","U",0,""],
+[78,"Armaf","Odyssey Homme Black",59900,"100ml","M",0,""],
+[79,"Armaf","Odyssey Dubai Chocolat",56000,"100ml","U",0,""],
+[80,"Armaf","Odyssey Candy",59000,"100ml","F",0,""],
+[81,"Armaf","Odyssey Mega",59900,"100ml","M",0,"ysl y edp"],
+[82,"Armaf","Odyssey Aoud",63000,"100ml","M",0,"intio oud for gratness"],
+[83,"Armaf","Odyssey Aqua",79000,"100ml","M",0,"pr invictus platinum"],
+[84,"Armaf","Odyssey Artisto",99000,"100ml","U",0,"jpg le beau le parfum"],
+[85,"Armaf","Odyssey Mandarin Sky Vintage",89000,"100ml","",0,""],
+[86,"Armaf","Odyssey Mandarin Sky",45000,"60ml","U",0,"jpg scandal edt"],
+[87,"Armaf","Odyssey Mandarin Sky",59900,"100ml","U",0,"jpg scandal edt"],
+[88,"Armaf","Odyssey Mandarin Sky Elixir",87000,"100ml","U",0,"jpg scandal absolut"],
+[89,"Armaf","Odyssey Limoni",55900,"100ml","",2,""],
+[90,"Armaf","Odyssey Wild One",63000,"100ml","M",0,""],
+[91,"Armaf","Odyssey Bahamas",69000,"100ml","M",2,""],
+[92,"Armaf","Club De Nuit Intense",79900,"105ml","M",0,"creed aventus"],
+[93,"Armaf","Club De Nuit Urban Elixir",83000,"105ml","M",0,"dior sauvage elixir"],
+[94,"Armaf","Club De Nuit Untold",83500,"105ml","U",0,"baccarat rouge 540"],
+[95,"Armaf","Club De Nuit Sillage",80900,"105ml","M",0,"creed mountain silver walter"],
+[96,"Armaf","Club De Nuit Woman",79000,"105ml","F",0,"chanel coco mademoise"],
+[97,"Armaf","Club De Nuit Iconic",85900,"105ml","M",0,""],
+[98,"Armaf","Club The Nuit Maleka",86900,"105ml","F",0,"ch very good girl"],
+[99,"Armaf","Club De Nuit Precieux",123000,"55ml","M",0,"creed absolut aventus"],
+[100,"Armaf","Tag Him Prestige Edition Man",68000,"100ml","M",0,""],
+[101,"Armaf","Tag Uomo Rosso",89900,"100ml","M",0,"invuctus victory elixir paco rabanne"],
+[102,"Armaf","Dunescape",97000,"100ml","U",0,""],
+[103,"Armaf","The Pride Admiral",95000,"100ml","M",0,""],
+[104,"Armaf","Yum Yum",105000,"100ml","F",2,""],
+[105,"Bharara","Bharara King",130000,"100ml","U",0,"xerjoof erba pura"],
+[106,"Bharara","Bharara King",170000,"150ml","U",2,""],
+[107,"Bharara","Bharara Rome Extradose Pour Homme",96000,"100ml","M",0,""],
+[108,"Bharara","Bharara Rome Pour Homme",89900,"100ml","M",0,""],
+[109,"Bharara","Bharara Rome Extradose Pour Femme",89900,"100ml","F",0,""],
+[110,"Bharara","Bharara Rome Imagine",86900,"100ml","M",0,""],
+[111,"Afnan","9pm",62000,"100ml","M",0,"jpl ultra male"],
+[112,"Afnan","9 Pm Rebel",89000,"100ml","M",0,""],
+[113,"Afnan","9pm Night Oud",115000,"100ml","M",0,""],
+[114,"Afnan","9pm Elixir",89000,"100ml","M",0,""],
+[115,"Afnan","9 Pm Dive",69900,"100ml","U",0,""],
+[116,"Afnan","9am Pour Femme",65000,"100ml","F",0,""],
+[117,"Afnan","Turathi Electric",83500,"90ml","M",0,""],
+[118,"Afnan","Turathi Blue",75000,"90ml","M",0,""],
+[119,"Afnan","Supremacy Collectors",148000,"","M",0,""],
+[120,"Al Haramain","Amber Oud Gold",119000,"120ml","U",0,"xerjoff erba pura"],
+[121,"Al Haramain","Aqua Dubai",95000,"100ml","U",0,"lv imagination"],
+[122,"Al Haramain","Dubai Night Extrait",109500,"100ml","M",0,"arabians tonka montale"],
+[123,"Maison Alhambra","Salvo Intense",58000,"100ml","M",0,"dior sauvage"],
+[124,"Maison Alhambra","Salvo",58000,"100ml","M",0,"dior sauvage"],
+[125,"Maison Alhambra","Jean Lowe Noir",65000,"100ml","M",0,"lv límmensite"],
+[126,"Maison Alhambra","Jean Lowe Immortel",65000,"100ml","M",1,""],
+[127,"Maison Alhambra","Pacific Blue",60000,"80ml","U",0,"tom ford neroli portofino"],
+[128,"Maison Alhambra","La Vivacite Intense",58000,"100ml","F",0,"lancome la vie est belle intense"],
+[129,"Maison Alhambra","La Vivacite EDP",58000,"100ml","F",0,"lancome la vie est belle"],
+[130,"Maison Alhambra","Sceptre Malachite",62500,"100ml","U",0,"god of fire"],
+[131,"Maison Alhambra","Dark Door Sport",40000,"100ml","M",0,"dior homme sport"],
+[132,"Maison Alhambra","Glacier Ultra",48000,"100ml","M",0,""],
+[133,"Maison Alhambra","Glacier Bella",56900,"100ml","F",0,""],
+[134,"Maison Alhambra","Glacier Bold",50000,"100ml","U",0,""],
+[135,"Maison Alhambra","Galactic Men Elixir",52000,"100ml","M",0,""],
+[136,"Maison Alhambra","So Candid Pour Homme",65000,"100ml","M",2,""],
+[137,"Maison Alhambra","Kingsman",57000,"100ml","M",0,""],
+[138,"Maison Alhambra","Your Touch Extrait",50000,"100ml","",2,""],
+[139,"Maison Alhambra","La Voie",62500,"100ml","",0,""],
+[140,"Maison Alhambra","Philos Pura",58000,"100ml","U",0,"xerjoff erba pura"],
+[141,"Rasasi","Hawas Ice",89000,"100ml","M",0,"paco rabanne invictus aqua"],
+[142,"Rasasi","Hawas Black",79000,"100ml","M",0,"nishane hacivat"],
+[143,"Rasasi","Hawas Malibu",82000,"100ml","U",0,""],
+[144,"Rasasi","Hawas Tropical",85000,"100ml","M",0,""],
+[145,"Rasasi","Hawas For Him",61000,"100ml","M",0,"paco rabanne invictus aqua"],
+[146,"Rasasi","Hawas Fire",79000,"100ml","M",0,""],
+[147,"Rasasi","Hawas Verde",98000,"","",0,""],
+[148,"Rasasi","Hawas Diva",97500,"","",0,""],
+[149,"Rasasi","Hawas Chrome",99000,"","",0,""],
+[150,"Rasasi","Hawas Elixir",75000,"100ml","M",0,"jpg lemale elixir"],
+[151,"Dumont","Nitro Red",99000,"100ml","U",0,""],
+[152,"Dumont","Nitro Red Intensely",99000,"100ml","",0,""],
+[153,"Dumont","Nitro White",95000,"100ml","U",0,""],
+[154,"Paris Corner","Voux Elegant",88000,"100ml","M",0,"xerjoff naxos"],
+[155,"Paris Corner","Voux Turquoise Emir",88000,"100ml","U",0,"xerjoff erba pura"],
+[156,"Paradise","Urban Paradise Woman",69900,"100ml","F",2,""],
+[157,"Paradise","Urban Man Paradise",69900,"100ml","M",2,""],
+[158,"Paradise","Urban Man Le Parfum",58000,"100ml","M",2,""],
+[159,"Paradise","Urban Man Ultra",58000,"100ml","M",0,""],
+[160,"Riiffs","Momento Riiffs",105000,"100ml","M",0,"arabians tonka montale"],
+[161,"Riiffs","Island Khadlaj Extrait",92500,"100ml","U",0,"jpg le beau le parfum"],
+[162,"Stallion 53","Donna Intense",59000,"100ml + 20ml decants","F",0,""],
+[163,"Stallion 53","Stallion 53",55000,"100ml + 20ml decants","U",0,""],
+[164,"French Avenue","Aether Extrait Fench Avenue",99000,"100ml","",0,""],
+[165,"French Avenue","Liquid Brun Aniversario",130000,"","",0,""],
+[166,"French Avenue","Liquid Brun Fench Avenue",99000,"100ml","U",0,"parfums de marly althair"],
+[167,"French Avenue","Vulcan Black",92500,"100ml","M",0,""],
+[168,"Lattafa Kids","Stop Wait Go",40000,"100ml","U",0,""],
+[169,"Lattafa Kids","Sing",40000,"100ml","U",0,""],
+[170,"Lattafa Kids","Happy Brush",40000,"100ml","U",2,""],
+[171,"Victoria's Secret","Body Splash Coconut Passion",33000,"250ml","F",0,""],
+[172,"Victoria's Secret","Body Splash Coconut Passion Shimmer",35000,"250ml","F",0,""],
+[173,"Victoria's Secret","Body Splash Bare Vainilla",33000,"250ml","F",0,""],
+[174,"Victoria's Secret","Body Splash Bare Vainilla Shimmer",35000,"250ml","F",0,""],
+[175,"Victoria's Secret","Body Splash Velvet Petals",33000,"250ml","F",0,""],
+[176,"Victoria's Secret","Body Splash Pure Seduction",33000,"250ml","F",0,""],
+[177,"Victoria's Secret","Body Splash Pure Seduction Shimmer",35000,"250ml","F",0,""],
+[178,"Victoria's Secret","Body Splash Romantic",33000,"250ml","F",0,""],
+[179,"Diseñador","Dior Sauvage Elixir",410000,"100ml","M",1,""],
+[180,"Diseñador","Stronger With You Intensely",195000,"100ml","M",0,""],
+[181,"Diseñador","Stronger With You EDT",145000,"100ml","M",0,""],
+[182,"Diseñador","Azzaro Wanted Elixir",250000,"100ml","M",0,""],
+[183,"Diseñador","Jean Paul Gaultier Garden",199000,"100ml","M",0,""],
+[184,"Desodorante","Khamrah",23500,"200ml","M",0,""],
+[185,"Desodorante","Asad",23500,"200ml","M",0,""],
+[186,"Desodorante","Fakhar White",23500,"200ml","F",0,""],
+[187,"Desodorante","Yara EDP",23500,"200ml","F",0,""]];
+var IM={"1":"/img/p-1.webp","2":"/img/p-2.webp","3":"/img/p-3.webp","4":"/img/p-4.webp","5":"/img/p-5.webp","6":"/img/p-6.webp","7":"/img/p-7.webp","8":"/img/p-8.webp","9":"/img/p-9.webp","10":"/img/p-10.webp","11":"/img/p-11.webp","12":"/img/p-12.webp","13":"/img/p-13.webp","14":"/img/p-14.webp","15":"/img/p-15.webp","16":"/img/p-16.webp","17":"/img/p-17.webp","18":"/img/p-18.webp","19":"/img/p-19.webp","20":"/img/p-20.webp","21":"/img/p-21.webp","22":"/img/p-22.webp","23":"/img/p-23.webp","24":"/img/p-24.webp","25":"/img/p-25.webp","26":"/img/p-26.webp","27":"/img/p-27.webp","28":"/img/p-28.webp","29":"/img/p-29.webp","30":"/img/p-30.webp","31":"/img/p-31.webp","32":"/img/p-32.webp","33":"/img/p-33.webp","34":"/img/p-34.webp","35":"/img/p-35.webp","36":"/img/p-36.webp","37":"/img/p-37.webp","38":"/img/p-38.webp","39":"/img/p-39.webp","40":"/img/p-40.webp","41":"/img/p-41.webp","42":"/img/p-42.webp","43":"/img/p-43.webp","44":"/img/p-44.webp","45":"/img/p-45.webp","46":"/img/p-46.webp","47":"/img/p-47.webp","48":"/img/p-48.webp","49":"/img/p-49.webp","50":"/img/p-50.webp","51":"/img/p-51.webp","52":"/img/p-52.webp","53":"/img/p-53.webp","54":"/img/p-54.webp","55":"/img/p-55.webp","56":"/img/p-56.webp","57":"/img/p-57.webp","58":"/img/p-58.webp","59":"/img/p-59.webp","60":"/img/p-60.webp","61":"/img/p-61.webp","62":"/img/p-62.webp","63":"/img/p-63.webp","64":"/img/p-64.webp","65":"/img/p-65.webp","66":"/img/p-66.webp","67":"/img/p-67.webp","68":"/img/p-68.webp","69":"/img/p-69.webp","70":"/img/p-70.webp","71":"/img/p-71.webp","72":"/img/p-72.webp","73":"/img/p-73.webp","74":"/img/p-74.webp","75":"/img/p-75.webp","76":"/img/p-76.webp","77":"/img/p-77.webp","78":"/img/p-78.webp","79":"/img/p-79.webp","80":"/img/p-80.webp","81":"/img/p-81.webp","82":"/img/p-82.webp","83":"/img/p-83.webp","84":"/img/p-84.webp","85":"/img/p-85.webp","86":"/img/p-86.webp","87":"/img/p-87.webp","88":"/img/p-88.webp","89":"/img/p-89.webp","90":"/img/p-90.webp","91":"/img/p-91.webp","92":"/img/p-92.webp","93":"/img/p-93.webp","94":"/img/p-94.webp","95":"/img/p-95.webp","96":"/img/p-96.webp","97":"/img/p-97.webp","98":"/img/p-98.webp","99":"/img/p-99.webp","100":"/img/p-100.webp","101":"/img/p-101.webp","102":"/img/p-102.webp","103":"/img/p-103.webp","104":"/img/p-104.webp","105":"/img/p-105.webp","106":"/img/p-106.webp","107":"/img/p-107.webp","108":"/img/p-108.webp","109":"/img/p-109.webp","110":"/img/p-110.webp","111":"/img/p-111.webp","112":"/img/p-112.webp","113":"/img/p-113.webp","114":"/img/p-114.webp","115":"/img/p-115.webp","116":"/img/p-116.webp","117":"/img/p-117.webp","118":"/img/p-118.webp","119":"/img/p-119.webp","120":"/img/p-120.webp","121":"/img/p-121.webp","122":"/img/p-122.webp","123":"/img/p-123.webp","124":"/img/p-124.webp","125":"/img/p-125.webp","126":"/img/p-126.webp","127":"/img/p-127.webp","128":"/img/p-128.webp","129":"/img/p-129.webp","130":"/img/p-130.webp","131":"/img/p-131.webp","132":"/img/p-132.webp","133":"/img/p-133.webp","134":"/img/p-134.webp","135":"/img/p-135.webp","136":"/img/p-136.webp","137":"/img/p-137.webp","138":"/img/p-138.webp","139":"/img/p-139.webp","140":"/img/p-140.webp","141":"/img/p-141.webp","142":"/img/p-142.webp","143":"/img/p-143.webp","144":"/img/p-144.webp","145":"/img/p-145.webp","146":"/img/p-146.webp","147":"/img/p-147.webp","148":"/img/p-148.webp","149":"/img/p-149.webp","150":"/img/p-150.webp","151":"/img/p-151.webp","152":"/img/p-152.webp","153":"/img/p-153.webp","154":"/img/p-154.webp","155":"/img/p-155.webp","156":"/img/p-156.webp","157":"/img/p-157.webp","158":"/img/p-158.webp","159":"/img/p-159.webp","160":"/img/p-160.webp","161":"/img/p-161.webp","162":"/img/p-162.webp","163":"/img/p-163.webp","164":"/img/p-164.webp","165":"/img/p-165.webp","166":"/img/p-166.webp","167":"/img/p-167.webp","168":"/img/p-168.webp","169":"/img/p-169.webp","170":"/img/p-170.webp","171":"/img/p-171.webp","172":"/img/p-172.webp","173":"/img/p-173.webp","174":"/img/p-174.webp","175":"/img/p-175.webp","176":"/img/p-176.webp","177":"/img/p-177.webp","178":"/img/p-178.webp","179":"/img/p-179.webp","180":"/img/p-180.webp","181":"/img/p-181.webp","182":"/img/p-182.webp","183":"/img/p-183.webp","184":"/img/p-184.webp","185":"/img/p-185.webp","186":"/img/p-186.webp","187":"/img/p-187.webp"};
+var HERO_IMG="/img/hero.webp";
+var HW_IMG="/img/hw.webp";
+var PAL=[["#5a2a12","#c9a45c","#e9dccb"],["#d9748f","#bfc3c9","#f1dde3"],["#e5a65a","#b78a3c","#f3e6d2"],["#15151a","#c9a45c","#d9d9dd"],["#e4b84a","#a8802a","#e8eef2"],["#35c48b","#e8e8ea","#dff3ea"],["#b3202a","#16161a","#f1dcdc"],["#f1ece4","#c9a45c","#efe9f3"],["#232329","#c9c9cf","#ddd9d2"],["#7b8fd1","#c9c9cf","#e1e6f3"]];
+var P=D.map(function(d){var c=PAL[(d[0]*7)%PAL.length];return[d[0],d[1],d[2],d[3],c[0],c[1],c[2],0,d[4],{F:"Femenino",M:"Masculino",U:"Unisex"}[d[5]]||"",d[6],d[7]||""]});
+var NT={"1":{"f":"Oriental gourmand especiado","t":"Almendra amarga, canela","h":"Pomarose, akigalawood, jazmín","b":"Vainilla absoluta, haba tonka, ámbar","s":"OI","m":"n"},"2":{"f":"Oriental amaderado frutal","t":"Lavanda, salvia, bergamota","h":"Ciruela, palo santo, pimienta negra","b":"Sándalo, oud","s":"PO","m":"d"},"3":{"f":"Floral gourmand vainilla","t":"Bergamota, flor de peral","h":"Flor de azahar, peonía, praliné","b":"Vainilla, ambroxan, haba tonka, almizcle","s":"PO","m":"dn"},"5":{"f":"Oriental especiado","t":"Pimienta negra, tabaco, ananá","h":"Café, iris, pachulí","b":"Vainilla, ámbar, madera seca, benjuí, labdanum","s":"OI","m":"n"},"6":{"f":"Oriental ambarado intenso","t":"Pimienta rosa, azafrán, pomelo","h":"Tabaco, cedro, vainilla","b":"Pachulí, olíbano, cashmeran, ámbar seco","s":"OI","m":"n"},"7":{"f":"Aromático fresco","t":"Pimienta negra, lavanda marina","h":"Agua de coco, iris, sal","b":"Vainilla, incienso","s":"PV","m":"d"},"8":{"f":"Oriental especiado gourmand","t":"Pimienta rosa, lavanda, ciruela mirabel","h":"Cacao, davana, nuez moscada","b":"Vetiver, vainilla bourbon, ámbar","s":"OI","m":"n"},"10":{"f":"Floral gourmand","t":"Orquídea, heliotropo, mandarina","h":"Notas gourmand, frutas tropicales","b":"Vainilla, almizcle, sándalo","s":"PO","m":"dn"},"11":{"f":"Floral frutal gourmand","t":"Mandarina verde, grosella negra","h":"Caramelo de frutilla efervescente, gardenia","b":"Vainilla, almizcle, ámbar, sándalo","s":"PV","m":"d"},"12":{"f":"Floral gourmand","t":"Frutilla con malvavisco tostado, grosella negra","h":"Jazmín, flor de naranjo","b":"Vainilla, caramelo, ámbar, almizcle","s":"OI","m":"n"},"14":{"f":"Floral frutal","t":"Manzana, lichi, rosa","h":"Ciruela, jazmín","b":"Vainilla, musgo, pachulí","s":"PVO","m":"dn"},"15":{"f":"Gourmand especiado","t":"Ananá, crème brûlée","h":"Canela, cúrcuma, pimienta negra, benjuí","b":"Vainilla, sándalo, cashmeran, musgo","s":"OI","m":"n"},"16":{"f":"Oud ahumado amaderado","t":"Azafrán, nuez moscada, lavanda","h":"Oud, pachulí","b":"Oud, pachulí, almizcle","s":"OI","m":"n"},"17":{"f":"Floral frutal gourmand","t":"Leche de rosas","h":"Almendra, merengue","b":"Vainilla, sándalo, almizcle","s":"PO","m":"dn"},"18":{"f":"Oriental vainilla con rosa y oud","t":"Pimienta rosa","h":"Rosa turca, rosa búlgara, jazmín","b":"Oud, ámbar, vainilla","s":"OI","m":"n"},"21":{"f":"Aromático amaderado fresco","t":"Manzana, bergamota, jengibre","h":"Lavanda, salvia, bayas de enebro, geranio","b":"Haba tonka, amberwood, cedro, vetiver","s":"PVO","m":"dn"},"23":{"f":"Ámbar floral especiado","t":"Pomelo, cardamomo, pimienta rosa","h":"Tuberosa, notas solares, artemisa","b":"Ámbar, cashmeran, cuero, labdanum","s":"OI","m":"n"},"24":{"f":"Aromático amaderado frutal","t":"Bergamota, pimienta rosa, cardamomo","h":"Jengibre, lavanda, guayaba","b":"Palo santo, incienso, sándalo","s":"PVOI","m":"dn"},"37":{"f":"Oriental ahumado ambarado","t":"Especias ahumadas, pimiento, mandarina","h":"Incienso, labdanum, flor de azahar, pachulí","b":"Tabaco, praliné, ámbar, haba tonka, benjuí","s":"OI","m":"n"},"38":{"f":"Oriental dulce especiado","t":"Canela, nuez moscada, bergamota","h":"Dátiles, praliné, tuberosa, mahonial","b":"Vainilla, haba tonka, mirra, benjuí, akigalawood, amberwood","s":"OI","m":"n"},"39":{"f":"Oriental gourmand especiado","t":"Canela, cardamomo, jengibre","h":"Praliné, frutas confitadas, flores blancas","b":"Café, vainilla, haba tonka, benjuí, almizcle","s":"OI","m":"n"},"40":{"f":"Aromático acuático","t":"Pepino, bergamota, yuzu, enebro","h":"Jengibre, iris, salvia, sal marina","b":"Vainilla, haba tonka, akigalawood, almizcle, ambrofix","s":"PV","m":"d"},"43":{"f":"Oriental floral gourmand","t":"Canela, incienso","h":"Jazmín, tuberosa, mahonial","b":"Vainilla, ámbar, haba tonka, almizcle","s":"OI","m":"n"},"44":{"f":"Gourmand dulce","t":"Caramelo, leche, azúcar","h":"Miel, flores blancas","b":"Vainilla, praliné, almizcle","s":"OI","m":"dn"},"45":{"f":"Gourmand cremoso","t":"Crema de pistacho, pistacho tostado","h":"Crema batida, cacao, coco","b":"Vainilla, leche, almizcle","s":"OI","m":"d"},"62":{"f":"Ámbar especiado","t":"Nuez moscada, pimienta rosa, bergamota, jengibre","h":"Cedro, notas amaderadas, labdanum, incienso","b":"Almizcle, ámbar, ámbar gris","s":"OI","m":"dn"},"64":{"f":"Cítrico cuero frutal","t":"Bergamota, pomelo, grosella negra","h":"Cuero, durazno, azafrán","b":"Vainilla, ámbar, almizcle, vetiver","s":"PVO","m":"dn"},"70":{"f":"Floral frutal","t":"Frutilla, uvas, naranja","h":"Rosa, gardenia, jazmín, lirio, ylang-ylang, almizcle blanco","b":"Haba tonka, ámbar, sándalo","s":"PVO","m":"dn"},"76":{"f":"Ámbar fougère fresco","t":"Pimienta rosa, pomelo, yuzu","h":"Notas marinas, hoja de violeta","b":"Amberwood, ámbar, madera de guayaco","s":"PV","m":"d"},"79":{"f":"Oriental gourmand vainilla","t":"Café, pistacho, knafeh, praliné, avellana","h":"Chocolate, vainilla, cardamomo","b":"Caramelo, amberwood, haba tonka","s":"OI","m":"n"},"86":{"f":"Cítrico ambarado gourmand","t":"Mandarina, naranja, azafrán, salvia","h":"Caramelo, haba tonka, tagetes","b":"Vetiver, cedro, ambroxan","s":"PVO","m":"dn"},"87":{"f":"Cítrico ambarado gourmand","t":"Mandarina, naranja, azafrán, salvia","h":"Caramelo, haba tonka, tagetes","b":"Vetiver, cedro, ambroxan","s":"PVO","m":"dn"},"88":{"f":"Oriental amaderado especiado","t":"Mandarina, naranja, salvia esclarea, lavanda, cardamomo, pimienta negra","h":"Incienso, pachulí, caramelo, haba tonka","b":"Vetiver, vainilla","s":"OI","m":"n"},"89":{"f":"Cítrico fresco","t":"Limón, naranja, mandarina, bergamota","h":"Jengibre, flor de azahar, notas marinas","b":"Té azul, ámbar, almizcle","s":"PV","m":"d"},"91":{"f":"Aromático acuático frutal","t":"Melón cantalupo, alga marina, sal, manzana verde, pera, ciruela","h":"Notas acuáticas, lirio de agua, musgo de roble, incienso","b":"Almizcle, cedro, ámbar, azúcar","s":"PV","m":"d"},"92":{"f":"Amaderado cítrico frutal","t":"Limón, ananá, bergamota, grosella negra, manzana","h":"Abedul, rosa, jazmín","b":"Almizcle, ámbar gris, pachulí, vainilla","s":"PVO","m":"dn"},"93":{"f":"Ámbar aromático cítrico","t":"Bergamota, jazmín, flor de azahar, pimienta rosa","h":"Elemí, geranio, lavanda, tagetes, azafrán, vetiver","b":"Ámbar, ambroxan, cedro, labdanum, pachulí","s":"PO","m":"dn"},"94":{"f":"Ámbar amaderado","t":"Azafrán, jazmín","h":"Ámbar gris, amberwood","b":"Cedro, resina de abeto","s":"OI","m":"n"},"95":{"f":"Floral frutal amaderado","t":"Bergamota, grosella negra, limón, lima, violeta","h":"Rosa, iris, jazmín","b":"Ambroxan, almizcle, sándalo, cedro","s":"PVO","m":"dn"},"111":{"f":"Ámbar vainilla aromático","t":"Manzana, canela, lavanda silvestre, bergamota","h":"Flor de azahar","b":"Vainilla, haba tonka, ámbar gris, ámbar, pachulí","s":"OI","m":"n"},"114":{"f":"Oriental especiado","t":"Cardamomo, elemí, nuez moscada","h":"Pimiento, lavanda, cuero","b":"Labdanum, vainilla, pachulí, cistus","s":"OI","m":"n"},"123":{"f":"Aromático amaderado","t":"Cítricos, bergamota, frutas","h":"Especias, lavanda, salvia esclarea","b":"Cedro, ámbar, almizcle","s":"PV","m":"d"},"126":{"f":"Ámbar aromático fresco","t":"Pomelo, jengibre, bergamota","h":"Notas acuáticas, romero, salvia, geranio","b":"Ambroxan, ámbar, labdanum","s":"PVO","m":"d"},"137":{"f":"Aromático amaderado","t":"Enebro, cítricos, naranja sanguínea, limón siciliano","h":"Pimiento, salvia esclarea, lavanda, geranio","b":"Vetiver, cedro, pachulí","s":"PVO","m":"dn"},"141":{"f":"Aromático fresco","t":"Manzana, limón italiano, bergamota siciliana, anís estrellado","h":"Ciruela, flor de azahar, cardamomo","b":"Almizcle, ámbar, madera a la deriva, musgo","s":"PV","m":"d"},"142":{"f":"Aromático ambarado frutal","t":"Bergamota, ananá, pomelo","h":"Pachulí, cedro, jazmín","b":"Musgo de roble, notas amaderadas, ámbar","s":"OI","m":"n"},"143":{"f":"Frutal acuático tropical","t":"Ananá, naranja, pomelo","h":"Iris, ámbar, lavanda","b":"Haba tonka, almizcle, pachulí, cashmeran","s":"PV","m":"d"},"144":{"f":"Aromático fresco tropical","t":"Agua de coco, jengibre, hoja de higuera","h":"Coco, higo, menta","b":"Haba tonka, almizcle, sándalo","s":"PV","m":"d"},"145":{"f":"Aromático acuático","t":"Manzana, bergamota, limón, canela","h":"Notas acuáticas, ciruela, flor de azahar, cardamomo","b":"Ámbar gris, almizcle, madera a la deriva, pachulí","s":"PV","m":"dn"},"146":{"f":"Aromático acuático","t":"Salvia esclarea","h":"Jazmín egipcio, notas marinas","b":"Ámbar, ámbar gris, notas minerales","s":"PVO","m":"dn"},"179":{"f":"Especiado amaderado","t":"Pomelo, canela, nuez moscada, cardamomo","h":"Lavanda","b":"Regaliz, sándalo, ámbar, pachulí, vetiver","s":"OI","m":"n"}};
+var CPN={ROYAL10:{p:10}},cp="";
+var VK={Femenino:"mujer",Masculino:"hombre",Unisex:"unisex"},BV={"LATTAFA":"lattafa","ARMAF":"armaf","MAISON ALHAMBRA":"alhambra","RASASI":"rasasi","AFNAN":"afnan"};
+var MAIN={"Lattafa":1,"Armaf":1,"Maison Alhambra":1,"Rasasi":1,"Afnan":1};
+var GR=[{k:"lattafa",t:"Lattafa",c:"g1",f:function(p){return p[1]=="Lattafa"}},{k:"armaf",t:"Armaf",c:"g2",f:function(p){return p[1]=="Armaf"}},{k:"alhambra",t:"Maison Alhambra",c:"g2",f:function(p){return p[1]=="Maison Alhambra"}},{k:"rasasi",t:"Rasasi",c:"g3",f:function(p){return p[1]=="Rasasi"}},{k:"afnan",t:"Afnan",c:"g3",f:function(p){return p[1]=="Afnan"}},{k:"mas",t:"Más marcas",c:"g3",f:function(p){return !MAIN[p[1]]}}];
+var BRANDS=["LATTAFA","ARMAF","MAISON ALHAMBRA","RASASI","AFNAN","AL HARAMAIN","BHARARA","RAYHAAN","LATTAFA","ARMAF","MAISON ALHAMBRA","RASASI","AFNAN","AL HARAMAIN","BHARARA","RAYHAAN"];
+var POP=[[91],[38],[10],[5],[92]]; /* los más populares del inicio: ids de producto (el primero usa la foto de campaña) */
+var CT=[["MUJER","linear-gradient(135deg,#8a5a64,#1c0f13)","Femenino"],["HOMBRE","linear-gradient(135deg,#2c3340,#07080b)","Masculino"],["UNISEX","linear-gradient(135deg,#6a5530,#130e05)","Unisex"]];
+/* ===== FIN ===== */
+var $=function(i){return document.getElementById(i)},cart={};
+var money=function(n){return"$"+n.toLocaleString("es-AR")};
+function bottle(p,w){return'<svg viewBox="0 0 60 100" aria-hidden="true"><rect x="22" y="2" width="16" height="16" rx="3" fill="'+p[5]+'"/><rect x="26" y="16" width="8" height="6" fill="#999"/><rect x="8" y="22" width="44" height="74" rx="10" fill="'+p[4]+'"/><rect x="13" y="28" width="6" height="62" rx="3" fill="#fff" opacity=".28"/><rect x="20" y="52" width="26" height="22" rx="2" fill="#fff" opacity=".16"/></svg>'}
+function pic(p){return IM[p[0]]?'<img src="'+IM[p[0]]+'" alt="'+p[2].replace(/"/g,"&quot;")+'" loading="lazy" decoding="async">':bottle(p)}
+function full(p){return p[2]+(p[8]?" "+p[8]:"")}
+function tagTxt(p){return p[10]==1?"Por pedido":p[10]==2?"Consultar":""}
+function card(id){var p=P.filter(function(x){return x[0]==id})[0];
+ return'<article class="card"><div class="img" data-det="'+p[0]+'" style="background:'+(IM[p[0]]?"#fff":p[6])+'">'+(tagTxt(p)?'<span class="tag">'+tagTxt(p)+'</span>':'')+pic(p)+'</div><div class="info"><span class="br">'+p[1]+'</span><div class="nm" data-det="'+p[0]+'">'+p[2]+'</div><div class="pr">'+money(p[3])+'</div>'+(p[8]?'<span class="sz">'+p[8]+'</span>':'')+'<div class="act"><button class="add" data-add="'+p[0]+'"'+(p[7]?' disabled':'')+'>Agregar</button><button class="det" data-det="'+p[0]+'">Detalles</button></div></div></article>'}
+GR.forEach(function(g){g.ps=P.filter(g.f);if(!g.ps.length)return;var sec=document.createElement("section");sec.className="sec";sec.id=g.k;sec.innerHTML='<div class="sh"><div class="pill">'+g.t+'</div><a class="all" href="#ver-'+g.k+'">Ver todos ›</a></div><div class="row">'+g.ps.map(function(p){return card(p[0])}).join("")+'</div>';$(g.c).appendChild(sec)});
+var HB=["radial-gradient(circle at 50% 30%,#6a3a1a 0,#1d0e06 55%,#000 100%)","radial-gradient(circle at 30% 25%,#7a4658 0,#22111a 55%,#000 100%)","radial-gradient(circle at 70% 25%,#1f3a63 0,#0a1220 55%,#000 100%)","radial-gradient(circle at 50% 30%,#4a3a1c 0,#14110a 55%,#000 100%)"];
+$("ht").innerHTML=POP.map(function(q,i){var p=find(q[0]);
+ if(i==0)return'<div class="slide pic"><div class="bg" style="background-image:url('+HERO_IMG+')"></div><img class="fg" data-det="'+p[0]+'" src="'+HERO_IMG+'" alt="'+p[1]+' '+p[2]+'"><em>más popular · '+p[1]+'</em><p>'+p[2]+' · '+money(p[3])+'</p><button class="btn-o" data-add="'+p[0]+'">AGREGAR AL CARRITO</button></div>';
+ return'<div class="slide pop" style="background:'+HB[(i-1)%HB.length]+'"><div class="bt" data-det="'+p[0]+'">'+pic(p)+'</div><em>más popular · '+p[1]+'</em><h2 class="pn">'+p[2]+'</h2><p>'+money(p[3])+(p[8]?' · '+p[8]:'')+'</p><button class="btn-o" data-add="'+p[0]+'">AGREGAR AL CARRITO</button></div>'}).join("");
+$("ct").innerHTML=CT.map(function(c,i){return'<a class="c" id="'+(i==0?"mujer":i==1?"hombre":"unisex")+'" href="#ver-'+VK[c[2]]+'" style="background:'+c[1]+'"><span>'+c[0]+'</span></a>'}).join("");
+$("bl").innerHTML=BRANDS.map(function(b){return'<span data-v="'+(BV[b]||"mas")+'">'+b+"</span>"}).join("");
+/* sliders */
+function slider(t,d,auto){var tr=$(t),dt=$(d),n=tr.children.length;
+ dt.innerHTML=Array(n+1).join("<i></i>");var ds=dt.children;
+ function on(){var i=Math.round(tr.scrollLeft/tr.children[0].offsetWidth);if(i<0)i=0;for(var j=0;j<n;j++){ds[j].className=j==i?"on":"";tr.children[j].classList.toggle("on",j==i)}}
+ tr.addEventListener("scroll",on,{passive:true});
+ Array.prototype.forEach.call(ds,function(x,i){x.tabIndex=0;x.setAttribute("role","button");x.setAttribute("aria-label","Ir a la diapositiva "+(i+1));x.onkeydown=function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();x.onclick()}};x.onclick=function(){tr.scrollTo({left:i*tr.children[0].offsetWidth,behavior:"smooth"})}});on();
+ if(auto&&!matchMedia("(prefers-reduced-motion:reduce)").matches){var pz=0;tr.addEventListener("pointerdown",function(){pz=Date.now()+8000});setInterval(function(){if(document.hidden||Date.now()<pz)return;var w=tr.children[0].offsetWidth,i=(Math.round(tr.scrollLeft/w)+1)%n;tr.scrollTo({left:i*w,behavior:"smooth"})},5500)}}
+slider("ht","hd",1);slider("ct","cd",0);
+/* paneles */
+function open(id){["cart","menu","sr"].forEach(function(x){$(x).classList.remove("on")});$(id).classList.add("on");$("ov").classList.add("on");sync();if(id=="sr")setTimeout(function(){$("si").focus()},300)}
+function closeAll(){["cart","menu","sr"].forEach(function(x){$(x).classList.remove("on")});$("ov").classList.remove("on");sync()}
+$("bc").onclick=function(){open("cart")};$("bm").onclick=function(){open("menu")};$("bs").onclick=function(){open("sr")};
+$("ov").onclick=closeAll;document.addEventListener("keydown",function(e){if(e.key=="Escape")closeAll()});
+/* carrito */
+function toast(m){var t=$("ts");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},1800)}
+function find(id){return P.filter(function(x){return x[0]==id})[0]}
+function render(){var ids=Object.keys(cart),tot=0,c=0;
+ $("ci").innerHTML=ids.length?ids.map(function(id){var p=find(id),q=cart[id];tot+=p[3]*q;c+=q;
+  return'<div class="it"><div class="th" style="background:'+(IM[p[0]]?"#fff":p[6])+'">'+pic(p)+'</div><div class="t"><b>'+full(p)+'</b>'+money(p[3])+'<div class="q"><button data-q="-1" data-id="'+id+'">−</button><span>'+q+'</span><button data-q="1" data-id="'+id+'">+</button></div></div></div>'}).join(""):'<div class="empty">Tu carrito está vacío.<br>Agregá tu primera fragancia ROYAL.</div>';
+ $("cn").textContent=c;save();var C=CPN[cp],disc=C&&tot?Math.round(tot*C.p/100):0;$("ct2").textContent=money(tot-disc);$("sb").hidden=!disc;$("sbv").textContent=money(tot);$("dsl").textContent="Código "+cp+" (-"+(C?C.p:0)+"%)";$("dsv").textContent="-"+money(disc);
+ var msg=encodeURIComponent("Hola ROYAL Perfumes! Quiero hacer este pedido:\n"+ids.map(function(id){return"- "+cart[id]+"x "+full(find(id))}).join("\n")+(disc?"\nSubtotal: "+money(tot)+"\nCódigo "+cp+" (-"+C.p+"%): -"+money(disc)+"\nTotal: "+money(tot-disc)+"\nPago: transferencia":"\nTotal: "+money(tot)));
+ $("wa").href=ids.length?"https://wa.me/"+WA+"?text="+msg:"#"}
+$("wa2").href="https://wa.me/"+WA;
+document.addEventListener("click",function(e){var b=e.target.closest("[data-add],[data-det],[data-q],[data-go],[data-close],[data-pick],[data-f],[data-v],[data-back]");if(!b)return;
+ if(b.dataset.add){cart[b.dataset.add]=Math.min(99,(cart[b.dataset.add]||0)+1);render();toast("Agregado al carrito");bump(b)}
+ else if(b.dataset.det){location.hash="perfume-"+b.dataset.det}
+ else if(b.dataset.q){var id=b.dataset.id;cart[id]=Math.min(99,cart[id]+ +b.dataset.q);if(cart[id]<1)delete cart[id];render()}
+ else if(b.dataset.go){var t=$(b.dataset.go);if(t)t.scrollIntoView({behavior:"smooth"})}
+ else if(b.dataset.pick){e.preventDefault();closeAll();location.hash="perfume-"+b.dataset.pick}
+ else if(b.dataset.f!==undefined){vf=b.dataset.f;Array.prototype.forEach.call(b.parentNode.children,function(c){c.classList.toggle("on",c===b)});renderGrid()}
+ else if(b.dataset.v){location.hash="ver-"+b.dataset.v}
+ else if(b.hasAttribute("data-back")){e.preventDefault();if(hops>0)history.back();else location.hash="top"}
+ else if(b.hasAttribute("data-close"))closeAll()});
+/* buscador */
+function nrm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function list(ps){return ps.map(function(p){return'<a href="#" data-pick="'+p[0]+'"><span>'+full(p)+'</span><b>'+money(p[3])+'</b></a>'}).join("")||'<div class="empty">No encontramos resultados.</div>'}
+$("si").oninput=function(){var q=nrm(this.value.trim());$("sl").innerHTML=q?list(P.filter(function(p){return nrm(p[1]+" "+full(p)+" "+p[11]).indexOf(q)>-1})):""};
+function bump(b){var c=$("cn");c.classList.remove("bp");void c.offsetWidth;c.classList.add("bp");b.classList.add("ok");if(!b.dataset.o)b.dataset.o=b.textContent;b.textContent="Agregado ✓";clearTimeout(b.t);b.t=setTimeout(function(){b.classList.remove("ok");b.textContent=b.dataset.o},1100)}
+(function(){if(!("IntersectionObserver" in window))return;document.documentElement.classList.add("js");var h=document.querySelector("header");
+ addEventListener("scroll",function(){h.classList.toggle("sc",scrollY>40)},{passive:true});
+ var els=document.querySelectorAll(".sh,.ban,.brands,.perk,.cats .c,.card");
+ els.forEach(function(e){e.classList.add("rv")});
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var e=x.target,i=Array.prototype.indexOf.call(e.parentNode.children,e);
+  e.style.transitionDelay=Math.min(i,5)*80+"ms";e.classList.add("in");io.unobserve(e);
+  setTimeout(function(){e.classList.remove("rv","in");e.style.transitionDelay=""},1200)})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+ els.forEach(function(e){io.observe(e)})})();
+function sync(){["cart","menu","sr"].forEach(function(x){var e=$(x);if(e.classList.contains("on"))e.removeAttribute("inert");else e.setAttribute("inert","")})}
+function save(){try{localStorage.setItem("royal_cart",JSON.stringify(cart))}catch(e){}}
+try{var sv=JSON.parse(localStorage.getItem("royal_cart")||"{}");Object.keys(sv).forEach(function(id){var p=find(id),q=Math.floor(+sv[id]);if(p&&!p[7]&&q>0)cart[id]=Math.min(q,99)})}catch(e){}
+$("wa").addEventListener("click",function(e){if(!Object.keys(cart).length){e.preventDefault();toast("Tu carrito está vacío")}});
+var ls=document.querySelectorAll(".logo img");for(var li=1;li<ls.length;li++)ls[li].src=ls[0].src;
+/* vistas de filtrado */
+function gf(g){return function(p){return p[9]==g}}
+var VW={mujer:{t:"Mujer",f:gf("Femenino"),by:"b"},hombre:{t:"Hombre",f:gf("Masculino"),by:"b"},unisex:{t:"Unisex",f:gf("Unisex"),by:"b"},todos:{t:"Todos los perfumes",f:function(){return true},by:"g"}};
+GR.forEach(function(g){VW[g.k]={t:g.t,f:g.f,by:g.k=="mas"?"b":"g"}});
+var ry=0,vk="",vf="";
+function viewOn(){return !$("view").hidden}
+function vkey(p){return VW[vk].by=="b"?p[1]:p[9]}
+function showView(k){var v=VW[k],ps=P.filter(v.f),cnt={},keys=[];vk=k;vf="";
+ ps.forEach(function(p){var x=vkey(p);if(!x)return;if(!cnt[x]){cnt[x]=0;keys.push(x)}cnt[x]++});
+ if(v.by=="g")keys=["Femenino","Masculino","Unisex"].filter(function(x){return cnt[x]});else keys.sort();
+ $("vt").textContent=v.t;
+ $("vch").innerHTML=keys.length>1?'<button class="chip on" data-f="">Todos <span>'+ps.length+'</span></button>'+keys.map(function(x){return'<button class="chip" data-f="'+x+'">'+x+' <span>'+cnt[x]+'</span></button>'}).join(""):"";
+ show("view");document.title=v.t+" | ROYAL Perfumes";renderGrid();scrollTo({top:0,behavior:"instant"})}
+function renderGrid(){var xs=P.filter(VW[vk].f).filter(function(p){return !vf||vkey(p)==vf});
+ $("vc").textContent=xs.length+(xs.length==1?" perfume":" perfumes");
+ $("vg").innerHTML=xs.map(function(p,i){return card(p[0]).replace('<article class="card">','<article class="card fi" style="animation-delay:'+Math.min(i,12)*40+'ms">')}).join("")}
+function show(w){["top","view","pview"].forEach(function(i){$(i).hidden=i!=w})}
+function curView(){return !$("top").hidden?"top":!$("view").hidden?"view":"pview"}
+function route(){var h=location.hash.slice(1),m=/^ver-([a-z]+)$/.exec(h),n=/^perfume-(\d+)$/.exec(h),cur=curView();
+ if(m&&VW[m[1]]){if(cur=="top")ry=scrollY;showView(m[1])}
+ else if(n&&find(n[1])){if(cur=="top")ry=scrollY;showProd(+n[1])}
+ else if(cur!="top"){show("top");document.title="ROYAL Perfumes | Fragancias exclusivas";var el=h&&h!="top"&&$(h);if(el)el.scrollIntoView();else scrollTo({top:ry,behavior:"instant"})}}
+var SEAS=["Primavera","Verano","Otoño","Invierno"],SK="PVOI";
+function dispTxt(p){return p[10]==0?"En stock":p[10]==1?"Por pedido":"Consultar disponibilidad"}
+function showProd(id){var p=find(id),n=NT[id],h="",wa="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola ROYAL Perfumes! Quiero consultar por "+full(p));
+ h+='<a class="back" href="#top" data-back>‹ Volver</a><div class="pd"><div class="pdi">'+(tagTxt(p)?'<span class="tag">'+tagTxt(p)+'</span>':'')+pic(p)+'</div><div class="pdt"><span class="br">'+p[1]+'</span><h2 class="pdn">'+p[2]+'</h2><div class="pr pdp">'+money(p[3])+'</div><div class="pdm">'+(p[8]?'<span class="sz">'+p[8]+'</span>':'')+(p[9]?'<span class="sz">'+p[9]+'</span>':'')+'<span class="sz">'+dispTxt(p)+'</span></div><div class="act pda"><button class="add" data-add="'+p[0]+'"'+(p[7]?' disabled':'')+'>Agregar al carrito</button><a class="det" href="'+wa+'" target="_blank" rel="noopener">Consultar</a></div>';
+ if(n)h+='<h3>Familia olfativa</h3><p>'+n.f+'</p><h3>Notas</h3><div class="nts"><div><b>Salida</b>'+n.t+'</div><div><b>Corazón</b>'+n.h+'</div><div><b>Fondo</b>'+n.b+'</div></div><h3>Época recomendada</h3><div class="pdc">'+SEAS.map(function(x,i){return'<span'+(n.s.indexOf(SK[i])>-1?' class="on"':'')+'>'+x+'</span>'}).join("")+'</div><h3>Ideal para</h3><div class="pdc"><span'+(n.m.indexOf("d")>-1?' class="on"':'')+'>Día</span><span'+(n.m.indexOf("n")>-1?' class="on"':'')+'>Noche</span></div><p class="nota">Notas y recomendación orientativas; pueden variar levemente según la partida.</p>';
+ else h+='<h3>Características</h3><p class="soon">Estamos cargando las notas olfativas y la época recomendada de este perfume. Escribinos por WhatsApp y te asesoramos.</p>';
+ h+='</div></div>';
+ var rel=P.filter(function(q){return q[1]==p[1]&&q[0]!=p[0]}).slice(0,10),g=GR.filter(function(x){return x.f(p)})[0];
+ if(rel.length)h+='<section class="sec"><div class="sh"><div class="pill">Más de '+p[1]+'</div>'+(g?'<a class="all" href="#ver-'+g.k+'">Ver todos ›</a>':'')+'</div><div class="row">'+rel.map(function(q){return card(q[0])}).join("")+'</div></section>';
+ $("pvw").innerHTML=h;show("pview");document.title=p[1]+" "+full(p)+" | ROYAL Perfumes";scrollTo({top:0,behavior:"instant"})}
+function goCard(id){function f(){var c=document.querySelector((viewOn()?"#vg":"#top")+' .card [data-add="'+id+'"]');if(c)c.closest(".card").scrollIntoView({behavior:"smooth",block:"center",inline:"center"});return c}
+ if(viewOn()&&!f()){location.hash="top";setTimeout(f,80)}else f()}
+var BAN_ID=39; /* perfume destacado del banner */
+(function(){var p=find(BAN_ID);$("bpop").innerHTML='<div class="bpi" data-det="'+p[0]+'">'+pic(p)+'</div><div class="bpt"><small>más popular · '+p[1]+'</small><div class="big m">'+p[2].toUpperCase()+'</div><p style="font-size:13px;color:#e3cf9d;margin:8px 0 0">'+money(p[3])+(p[8]?' · '+p[8]:'')+'</p><div class="hwb"><button class="btn-o" data-add="'+p[0]+'">AGREGAR AL CARRITO</button><a class="btn-o" href="#perfume-'+p[0]+'">VER DETALLES</a></div></div>'})();
+var CPM="ROYAL10: 10% OFF en tu primera compra con transferencia.";
+function cpUI(t,c){var m=$("cpm");m.textContent=t;m.className="cpm"+(c?" "+c:"")}
+function cpSync(){var on=!!CPN[cp];$("cpi").disabled=on;if(on)$("cpi").value=cp;$("cpb").textContent=on?"Quitar":"Aplicar";if(on)cpUI("Código "+cp+" aplicado: "+CPN[cp].p+"% de descuento. Válido en tu primera compra con transferencia.","ok")}
+try{var c0=localStorage.getItem("royal_cp");if(c0&&CPN[c0])cp=c0}catch(e){}
+$("cpb").onclick=function(){if(CPN[cp]){cp="";try{localStorage.removeItem("royal_cp")}catch(e){}$("cpi").value="";cpUI(CPM);cpSync();render();return}
+ var v=$("cpi").value.trim().toUpperCase();if(!v){cpUI("Ingresá un código.","er");return}
+ if(!CPN[v]){cpUI("El código no es válido.","er");return}
+ cp=v;try{localStorage.setItem("royal_cp",cp)}catch(e){}cpSync();render();toast("Descuento aplicado")};
+$("cpi").onkeydown=function(e){if(e.key=="Enter"){e.preventDefault();$("cpb").onclick()}};
+cpSync();
+$("hwi").src=HW_IMG;
+sync();
+render();
+var hops=0;route();addEventListener("hashchange",function(){hops++;route()});
+</script>
+</body>
+</html>
